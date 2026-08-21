@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TaskFlow - Task Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2c3134",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#f38764",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#4fdbc8",
+                        "primary": "#006b5f",
+                        "on-tertiary-fixed": "#3a0b00",
+                        "surface-variant": "#dfe3e7",
+                        "on-error": "#ffffff",
+                        "secondary": "#515f74",
+                        "tertiary": "#9b4426",
+                        "surface-container-highest": "#dfe3e7",
+                        "surface-container": "#eaeef2",
+                        "inverse-on-surface": "#edf1f5",
+                        "primary-fixed": "#71f8e4",
+                        "background": "#f6fafe",
+                        "on-primary-container": "#00423b",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "on-tertiary-container": "#6c2106",
+                        "surface-bright": "#f6fafe",
+                        "on-primary-fixed-variant": "#005048",
+                        "secondary-fixed": "#d5e3fd",
+                        "surface-container-low": "#f0f4f8",
+                        "surface-container-high": "#e4e9ed",
+                        "tertiary-fixed-dim": "#ffb59e",
+                        "primary-fixed-dim": "#4fdbc8",
+                        "on-surface": "#171c1f",
+                        "outline": "#6c7a77",
+                        "on-tertiary-fixed-variant": "#7c2d11",
+                        "outline-variant": "#bbcac6",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#14b8a6",
+                        "error": "#ba1a1a",
+                        "surface": "#f6fafe",
+                        "surface-dim": "#d6dade",
+                        "surface-tint": "#006b5f",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#00201c",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#171c1f",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-secondary-container": "#57657b",
+                        "on-surface-variant": "#3c4947",
+                        "secondary-container": "#d5e3fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "drawer-width": "480px",
+                        "container-max": "1440px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "xs": "8px",
+                        "gutter": "20px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "code": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "code": ["13px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: theme('colors.surface-container-low'); }
+        /* Scrollbar styles for drawer */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: theme('colors.surface-variant'); border-radius: 10px; }
+    </style>
+</head>
+<body class="text-on-surface antialiased bg-surface overflow-hidden flex h-screen w-full relative">
+<!-- Fake Background Kanban Board context -->
+<div class="absolute inset-0 bg-surface-container-low z-0 flex pointer-events-none opacity-50">
+<!-- Sidebar placeholder -->
+<div class="w-sidebar-width h-full border-r border-outline-variant bg-surface"></div>
+<!-- Main content placeholder -->
+<div class="flex-1 flex flex-col">
+<div class="h-16 w-full border-b border-outline-variant bg-surface-container-lowest"></div>
+<div class="flex-1 p-lg flex gap-md">
+<div class="flex-1 bg-surface-container-highest rounded-lg"></div>
+<div class="flex-1 bg-surface-container-highest rounded-lg"></div>
+<div class="flex-1 bg-surface-container-highest rounded-lg"></div>
+</div>
+</div>
+</div>
+<!-- Drawer Backdrop Overlay -->
+<div class="absolute inset-0 bg-on-surface/20 z-40 transition-opacity duration-300"></div>
+<!-- Slide-Out Drawer -->
+<div class="absolute right-0 top-0 h-screen w-full max-w-[1024px] bg-surface-container-lowest shadow-2xl z-50 transform transition-transform duration-300 translate-x-0 border-l border-outline-variant flex flex-col md:flex-row">
+<!-- Header for Mobile (Hidden on Desktop) -->
+<div class="md:hidden flex items-center justify-between p-md border-b border-outline-variant">
+<div class="flex items-center gap-xs text-on-surface-variant font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[16px]">task</span>
+                PROJ-842
+            </div>
+<button class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container p-xs rounded">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Left Pane (70%) - Main Content -->
+<div class="flex-[7] flex flex-col h-full border-r border-outline-variant overflow-y-auto custom-scrollbar bg-surface-container-lowest">
+<!-- Breadcrumb & Actions -->
+<div class="px-lg py-md flex items-center justify-between sticky top-0 bg-surface-container-lowest z-10">
+<div class="flex items-center gap-sm text-on-surface-variant font-body-sm text-body-sm">
+<span class="hover:text-primary cursor-pointer">Projects</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="hover:text-primary cursor-pointer">Frontend Redesign</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-code text-code">PROJ-842</span>
+</div>
+<div class="flex items-center gap-xs">
+<button class="text-on-surface-variant hover:bg-surface-container p-xs rounded transition-colors flex items-center gap-xs font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[18px]">attachment</span> Attach
+                    </button>
+<button class="text-on-surface-variant hover:bg-surface-container p-xs rounded transition-colors flex items-center gap-xs font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[18px]">share</span> Share
+                    </button>
+<button class="text-on-surface-variant hover:bg-surface-container p-xs rounded transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="px-lg pb-xl flex-1">
+<!-- Title -->
+<h1 class="font-display text-display text-on-surface mb-md">Implement Analytics Dashboard View</h1>
+<!-- Description -->
+<div class="mb-xl">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-xs">Description</h3>
+<div class="font-body-md text-body-md text-on-surface space-y-md">
+<p>We need to implement the new Analytics Dashboard based on the finalized Figma designs. This involves creating reusable charting components and integrating with the new reporting API endpoints.</p>
+<p>Key requirements include handling large datasets gracefully, ensuring responsive layout across desktop and tablet views, and matching the new design system visual tokens exactly.</p>
+</div>
+</div>
+<!-- Checklist -->
+<div class="mb-xl bg-surface rounded border border-outline-variant p-md">
+<div class="flex items-center justify-between mb-sm">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">checklist</span> Implementation Steps
+                        </h3>
+<span class="font-label-caps text-label-caps text-primary">60%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-variant h-1 rounded-full mb-md overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 60%"></div>
+</div>
+<div class="space-y-xs">
+<label class="flex items-start gap-sm p-xs hover:bg-surface-container rounded cursor-pointer group">
+<input checked="" class="mt-1 w-4 h-4 text-primary bg-surface border-outline rounded focus:ring-primary focus:ring-1" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant line-through group-hover:text-on-surface transition-colors">Setup base layout structure and grid</span>
+</label>
+<label class="flex items-start gap-sm p-xs hover:bg-surface-container rounded cursor-pointer group">
+<input checked="" class="mt-1 w-4 h-4 text-primary bg-surface border-outline rounded focus:ring-primary focus:ring-1" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant line-through group-hover:text-on-surface transition-colors">Create Line Chart component wrapper</span>
+</label>
+<label class="flex items-start gap-sm p-xs hover:bg-surface-container rounded cursor-pointer group">
+<input checked="" class="mt-1 w-4 h-4 text-primary bg-surface border-outline rounded focus:ring-primary focus:ring-1" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant line-through group-hover:text-on-surface transition-colors">Create Bar Chart component wrapper</span>
+</label>
+<label class="flex items-start gap-sm p-xs hover:bg-surface-container rounded cursor-pointer group">
+<input class="mt-1 w-4 h-4 text-primary bg-surface border-outline rounded focus:ring-primary focus:ring-1" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Integrate reporting API endpoints</span>
+</label>
+<label class="flex items-start gap-sm p-xs hover:bg-surface-container rounded cursor-pointer group">
+<input class="mt-1 w-4 h-4 text-primary bg-surface border-outline rounded focus:ring-primary focus:ring-1" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Add empty states and error handling</span>
+</label>
+</div>
+</div>
+<!-- Tabs (Comments, Logs, History) -->
+<div>
+<div class="flex border-b border-outline-variant mb-md">
+<button class="px-md py-xs font-label-caps text-label-caps text-primary border-b-2 border-primary mb-[-1px]">Comments (3)</button>
+<button class="px-md py-xs font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors">Work Logs</button>
+<button class="px-md py-xs font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors">History</button>
+</div>
+<!-- Comments Area -->
+<div class="space-y-lg">
+<!-- Add Comment Input -->
+<div class="flex gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0 text-on-surface-variant font-label-caps text-label-caps">
+                                ME
+                            </div>
+<div class="flex-1">
+<div class="border border-outline-variant rounded bg-surface focus-within:border-primary transition-colors p-sm">
+<textarea class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-sm text-body-sm text-on-surface placeholder-on-surface-variant resize-none" placeholder="Add a comment..." rows="2"></textarea>
+<div class="flex justify-between items-center mt-sm">
+<div class="flex gap-xs text-on-surface-variant">
+<button class="hover:bg-surface-container p-1 rounded"><span class="material-symbols-outlined text-[16px]">format_bold</span></button>
+<button class="hover:bg-surface-container p-1 rounded"><span class="material-symbols-outlined text-[16px]">format_italic</span></button>
+<button class="hover:bg-surface-container p-1 rounded"><span class="material-symbols-outlined text-[16px]">link</span></button>
+</div>
+<button class="bg-primary text-on-primary px-sm py-1 rounded font-label-caps text-label-caps hover:bg-primary-container hover:text-on-primary-container transition-colors">Save</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Existing Comment -->
+<div class="flex gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center flex-shrink-0 font-label-caps text-label-caps">
+                                AS
+                            </div>
+<div>
+<div class="flex items-baseline gap-sm mb-xs">
+<span class="font-headline-md text-headline-md text-on-surface text-[14px]">Alex Smith</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">2 hours ago</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface bg-surface-container-low p-sm rounded border border-outline-variant">
+                                    I've completed the base layout and the chart wrappers. Pushed to branch `feature/analytics-dash`. Waiting on the final API endpoint URL from backend before I hook up the real data.
+                                </div>
+<div class="flex gap-sm mt-xs text-on-surface-variant font-body-sm text-body-sm text-[12px]">
+<button class="hover:text-primary">Reply</button>
+<button class="hover:text-primary">Edit</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Pane (30%) - Metadata -->
+<div class="flex-[3] bg-surface flex flex-col h-full overflow-y-auto custom-scrollbar">
+<!-- Close Button (Desktop) -->
+<div class="hidden md:flex justify-end p-sm sticky top-0 bg-surface z-10">
+<button class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container p-xs rounded transition-colors" title="Close Drawer">
+<span class="material-symbols-outlined">close_fullscreen</span>
+</button>
+</div>
+<div class="p-lg pt-0 flex flex-col gap-lg">
+<!-- Status & Action -->
+<div class="space-y-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant block">Status</label>
+<button class="w-full flex items-center justify-between border border-outline-variant rounded p-sm bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-body-md text-body-md text-on-surface font-medium">In Progress</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span>
+</button>
+<button class="w-full bg-surface-container-high text-on-surface hover:bg-surface-variant transition-colors py-sm rounded font-label-caps text-label-caps font-bold">
+                        Mark as Done
+                    </button>
+</div>
+<!-- Details Grid -->
+<div class="space-y-md border-t border-outline-variant pt-md">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-sm">Details</h3>
+<!-- Assignee -->
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">person</span> Assignee
+                        </span>
+<div class="flex items-center gap-xs bg-surface-container-lowest border border-outline-variant rounded p-1 pr-sm cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="w-5 h-5 rounded bg-secondary text-on-secondary flex items-center justify-center font-label-caps text-[9px]">AS</div>
+<span class="font-body-sm text-body-sm text-on-surface">Alex Smith</span>
+</div>
+</div>
+<!-- Reporter -->
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">record_voice_over</span> Reporter
+                        </span>
+<div class="flex items-center gap-xs cursor-pointer hover:bg-surface-container-low p-1 rounded transition-colors">
+<div class="w-5 h-5 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label-caps text-[9px]">JD</div>
+<span class="font-body-sm text-body-sm text-on-surface">Jane Doe</span>
+</div>
+</div>
+<!-- Priority -->
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">priority_high</span> Priority
+                        </span>
+<span class="font-body-sm text-body-sm text-on-error-container bg-error-container px-sm py-px rounded flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> High
+                        </span>
+</div>
+<!-- Sprint -->
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">sprint</span> Sprint
+                        </span>
+<span class="font-body-sm text-body-sm text-primary underline cursor-pointer hover:text-primary-fixed-dim">Sprint 42</span>
+</div>
+<!-- Story Points -->
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">toll</span> Points
+                        </span>
+<span class="bg-surface-variant text-on-surface-variant font-code text-code px-2 py-px rounded">5</span>
+</div>
+</div>
+<!-- Time Tracking -->
+<div class="border-t border-outline-variant pt-md">
+<div class="flex items-center justify-between mb-sm">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Time Tracking
+                        </h3>
+<button class="hover:bg-surface-container p-1 rounded text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-sm">
+<div class="w-full bg-surface-variant h-2 rounded-full mb-xs overflow-hidden flex">
+<div class="bg-primary h-full transition-all duration-500" style="width: 45%" title="Logged: 4h 30m"></div>
+<div class="bg-primary-container h-full transition-all duration-500" style="width: 25%" title="Remaining: 2h 30m"></div>
+</div>
+<div class="flex justify-between font-code text-code text-[11px] text-on-surface-variant">
+<span>4h 30m logged</span>
+<span>8h estimated</span>
+</div>
+</div>
+</div>
+<!-- Dates -->
+<div class="border-t border-outline-variant pt-md space-y-xs text-on-surface-variant font-body-sm text-body-sm text-[12px]">
+<div class="flex justify-between">
+<span>Created</span>
+<span>Oct 12, 10:45 AM</span>
+</div>
+<div class="flex justify-between">
+<span>Updated</span>
+<span>2 hours ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src="navigation.js"></script>
+</body></html>

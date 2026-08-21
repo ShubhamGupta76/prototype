@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TaskFlow - Organization Members</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2c3134",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#f38764",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#4fdbc8",
+                        "primary": "#006b5f",
+                        "on-tertiary-fixed": "#3a0b00",
+                        "surface-variant": "#dfe3e7",
+                        "on-error": "#ffffff",
+                        "secondary": "#515f74",
+                        "tertiary": "#9b4426",
+                        "surface-container-highest": "#dfe3e7",
+                        "surface-container": "#eaeef2",
+                        "inverse-on-surface": "#edf1f5",
+                        "primary-fixed": "#71f8e4",
+                        "background": "#f6fafe",
+                        "on-primary-container": "#00423b",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "on-tertiary-container": "#6c2106",
+                        "surface-bright": "#f6fafe",
+                        "on-primary-fixed-variant": "#005048",
+                        "secondary-fixed": "#d5e3fd",
+                        "surface-container-low": "#f0f4f8",
+                        "surface-container-high": "#e4e9ed",
+                        "tertiary-fixed-dim": "#ffb59e",
+                        "primary-fixed-dim": "#4fdbc8",
+                        "on-surface": "#171c1f",
+                        "outline": "#6c7a77",
+                        "on-tertiary-fixed-variant": "#7c2d11",
+                        "outline-variant": "#bbcac6",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#14b8a6",
+                        "error": "#ba1a1a",
+                        "surface": "#f6fafe",
+                        "surface-dim": "#d6dade",
+                        "surface-tint": "#006b5f",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#00201c",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#171c1f",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-secondary-container": "#57657b",
+                        "on-surface-variant": "#3c4947",
+                        "secondary-container": "#d5e3fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "drawer-width": "480px",
+                        "container-max": "1440px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "xs": "8px",
+                        "gutter": "20px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "code": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "code": ["13px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-inverse-surface w-sidebar-width h-screen fixed left-0 top-0 border-r border-outline-variant dark:border-outline flex flex-col h-full py-lg px-md z-50">
+<div class="mb-xl px-xs">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">TaskFlow</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Management Platform</p>
+</div>
+<ul class="flex flex-col gap-xs flex-1">
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">folder_managed</span>
+<span class="font-body-md text-body-md">Projects</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded text-primary dark:text-primary-fixed border-r-2 border-primary dark:border-primary-fixed bg-primary-container/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">group</span>
+<span class="font-body-md text-body-md">Members</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">analytics</span>
+<span class="font-body-md text-body-md">Activity</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">assessment</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+</li>
+<li class="mt-auto">
+<a class="flex items-center gap-sm px-md py-sm rounded text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-sidebar-width flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface h-16 w-full sticky top-0 z-40 border-b border-outline-variant dark:border-outline flex justify-between items-center px-lg">
+<div class="flex items-center gap-md w-96">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 20px;">search</span>
+<input class="w-full bg-surface border border-outline-variant rounded pl-xl pr-sm py-xs font-body-sm text-body-sm focus:border-primary focus:ring-0 transition-colors" placeholder="Search members..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined" style="font-size: 20px;">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined" style="font-size: 24px;">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 overflow-y-auto p-lg bg-surface">
+<div class="max-w-container-max mx-auto">
+<!-- Header & Actions -->
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-base">Organization Members</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Manage roles, access, and activity across the workspace.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs px-md py-sm bg-surface-container-lowest border border-outline-variant rounded hover:bg-surface-container-high transition-colors text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined" style="font-size: 16px;">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-xs px-md py-sm bg-primary text-on-primary rounded hover:bg-primary-container hover:text-on-primary-container transition-colors font-body-sm text-body-sm font-semibold">
+<span class="material-symbols-outlined" style="font-size: 16px;">person_add</span>
+                            Invite Member
+                        </button>
+</div>
+</div>
+<!-- Filters Bar (Inline) -->
+<div class="flex gap-md mb-md bg-surface-container-lowest p-sm border border-outline-variant rounded">
+<select class="bg-surface border border-outline-variant rounded px-sm py-xs font-body-sm text-body-sm focus:border-primary focus:ring-0">
+<option>All Roles</option>
+<option>Admin</option>
+<option>Manager</option>
+<option>Member</option>
+</select>
+<select class="bg-surface border border-outline-variant rounded px-sm py-xs font-body-sm text-body-sm focus:border-primary focus:ring-0">
+<option>All Statuses</option>
+<option>Active</option>
+<option>Inactive</option>
+<option>Pending</option>
+</select>
+</div>
+<!-- Data Grid -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container border-b border-outline-variant">
+<th class="py-sm px-md font-label-caps text-label-caps text-on-surface-variant w-1/3">Name</th>
+<th class="py-sm px-md font-label-caps text-label-caps text-on-surface-variant w-1/4">Role</th>
+<th class="py-sm px-md font-label-caps text-label-caps text-on-surface-variant w-1/6">Status</th>
+<th class="py-sm px-md font-label-caps text-label-caps text-on-surface-variant w-1/6">Projects</th>
+<th class="py-sm px-md font-label-caps text-label-caps text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-high transition-colors group">
+<td class="py-sm px-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-semibold">AS</div>
+<div>
+<div class="font-semibold text-on-surface">Alice Smith</div>
+<div class="text-on-surface-variant font-code text-code">alice@taskflow.inc</div>
+</div>
+</div>
+</td>
+<td class="py-sm px-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-primary-container/20 text-primary font-code text-code">Super Admin</span>
+</td>
+<td class="py-sm px-md">
+<span class="flex items-center gap-xs text-primary">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="py-sm px-md text-on-surface-variant">All Access</td>
+<td class="py-sm px-md text-right">
+<button class="text-on-surface-variant hover:text-primary p-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-high transition-colors group">
+<td class="py-sm px-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-semibold">JD</div>
+<div>
+<div class="font-semibold text-on-surface">John Doe</div>
+<div class="text-on-surface-variant font-code text-code">john.d@taskflow.inc</div>
+</div>
+</div>
+</td>
+<td class="py-sm px-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-secondary-container text-on-secondary-container font-code text-code">Manager</span>
+</td>
+<td class="py-sm px-md">
+<span class="flex items-center gap-xs text-primary">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="py-sm px-md text-on-surface-variant">12 Projects</td>
+<td class="py-sm px-md text-right">
+<button class="text-on-surface-variant hover:text-primary p-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-high transition-colors group">
+<td class="py-sm px-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant font-semibold">EK</div>
+<div>
+<div class="font-semibold text-on-surface">Emma Kline</div>
+<div class="text-on-surface-variant font-code text-code">emma.k@taskflow.inc</div>
+</div>
+</div>
+</td>
+<td class="py-sm px-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-surface-variant text-on-surface-variant font-code text-code">Member</span>
+</td>
+<td class="py-sm px-md">
+<span class="flex items-center gap-xs text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                                        Inactive
+                                    </span>
+</td>
+<td class="py-sm px-md text-on-surface-variant">3 Projects</td>
+<td class="py-sm px-md text-right">
+<button class="text-on-surface-variant hover:text-primary p-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination / Footer -->
+<div class="bg-surface p-sm border-t border-outline-variant flex justify-between items-center text-on-surface-variant font-body-sm text-body-sm">
+<span>Showing 1 to 3 of 45 members</span>
+<div class="flex gap-sm">
+<button class="px-sm py-xs border border-outline-variant rounded hover:bg-surface-container-high disabled:opacity-50">Previous</button>
+<button class="px-sm py-xs border border-outline-variant rounded hover:bg-surface-container-high">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script src="navigation.js"></script>
+</body></html>

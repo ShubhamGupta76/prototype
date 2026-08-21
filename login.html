@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TaskFlow - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "inverse-surface": "#2c3134",
+                "on-primary": "#ffffff",
+                "on-secondary": "#ffffff",
+                "tertiary-container": "#f38764",
+                "on-secondary-fixed-variant": "#3a485c",
+                "on-secondary-fixed": "#0d1c2f",
+                "on-error-container": "#93000a",
+                "inverse-primary": "#4fdbc8",
+                "primary": "#006b5f",
+                "on-tertiary-fixed": "#3a0b00",
+                "surface-variant": "#dfe3e7",
+                "on-error": "#ffffff",
+                "secondary": "#515f74",
+                "tertiary": "#9b4426",
+                "surface-container-highest": "#dfe3e7",
+                "surface-container": "#eaeef2",
+                "inverse-on-surface": "#edf1f5",
+                "primary-fixed": "#71f8e4",
+                "background": "#f6fafe",
+                "on-primary-container": "#00423b",
+                "secondary-fixed-dim": "#b9c7e0",
+                "on-tertiary-container": "#6c2106",
+                "surface-bright": "#f6fafe",
+                "on-primary-fixed-variant": "#005048",
+                "secondary-fixed": "#d5e3fd",
+                "surface-container-low": "#f0f4f8",
+                "surface-container-high": "#e4e9ed",
+                "tertiary-fixed-dim": "#ffb59e",
+                "primary-fixed-dim": "#4fdbc8",
+                "on-surface": "#171c1f",
+                "outline": "#6c7a77",
+                "on-tertiary-fixed-variant": "#7c2d11",
+                "outline-variant": "#bbcac6",
+                "error-container": "#ffdad6",
+                "primary-container": "#14b8a6",
+                "error": "#ba1a1a",
+                "surface": "#f6fafe",
+                "surface-dim": "#d6dade",
+                "surface-tint": "#006b5f",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-fixed": "#00201c",
+                "on-tertiary": "#ffffff",
+                "on-background": "#171c1f",
+                "tertiary-fixed": "#ffdbd0",
+                "on-secondary-container": "#57657b",
+                "on-surface-variant": "#3c4947",
+                "secondary-container": "#d5e3fd"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "sidebar-width": "260px",
+                "drawer-width": "480px",
+                "container-max": "1440px",
+                "base": "4px",
+                "xl": "32px",
+                "md": "16px",
+                "sm": "12px",
+                "xs": "8px",
+                "gutter": "20px",
+                "lg": "24px"
+        },
+        "fontFamily": {
+                "headline-lg": [
+                        "Inter"
+                ],
+                "code": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "label-caps": [
+                        "Inter"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "display": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "body-sm": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "headline-lg": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "code": [
+                        "13px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-md": [
+                        "18px",
+                        {
+                                "lineHeight": "26px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-caps": [
+                        "11px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-lg": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display": [
+                        "36px",
+                        {
+                                "lineHeight": "44px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-sm": [
+                        "13px",
+                        {
+                                "lineHeight": "18px",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+  body {
+    background-color: #f6fafe;
+    font-family: 'Inter', sans-serif;
+  }
+  .ghost-border {
+    border: 1px solid #E2E8F0;
+  }
+</style>
+</head>
+<body class="bg-surface h-screen flex">
+<div class="hidden lg:flex w-1/2 bg-surface-container-high flex-col justify-center items-center p-xl relative overflow-hidden">
+<div class="absolute inset-0 bg-primary opacity-5 mix-blend-multiply z-0"></div>
+<div class="z-10 text-center max-w-md">
+<h1 class="font-display text-display text-on-surface mb-md">Elevate Your Team's Productivity</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl">TaskFlow brings clarity to your complex projects. Streamline workflows, manage resources, and deliver results faster with our enterprise-grade platform.</p>
+<div class="w-full h-64 rounded-xl overflow-hidden ghost-border shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A clean, modern dashboard interface showing project analytics, productivity graphs, and task management lists in a professional light mode corporate aesthetic with deep teal accents and crisp white surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEyZ313cBVrZI9kbk7ndMFS5AN-vSDqocZ3YEpDE7afOvRMNFDqhPYZsRePJRm3DItKn5-QX8PFK1vgPEKVgoF-G1G56pqsoZ5oRHLfLft2RNewDPtD4nRDcMCe1ZbzhVABTG-URsBQYC9lAeYYfooYJR0RymEojHGX6WwNTt_T4H-lCoEhM5Qcs_0VKbuxNBkXFdBoHGpz1aSiNBcEVMbK4WcMovkxFOd4mpjP3tk3GJU8TAyp-uaGg"/>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-1/2 flex justify-center items-center p-md bg-surface-container-lowest">
+<div class="w-full max-w-sm">
+<div class="text-center mb-xl">
+<img alt="TaskFlow Logo" class="h-12 mx-auto mb-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIJpLLLTyTae983LsF12UohkUAp2P2fYlip8YJvEJEzHstz4sky6wXaQvIBUizjNe5MUS2hpJz6BHPbV-86qPMUmsjjQ2dQCP-4U0fyDf0i9ezQkcavo-ZlRBCpn_ASvcTajJ8drktMa8U_CXt29vaZF6nZauzcy7vkT8kc-4xEtYHPQP2gILE9LIgua16NwANnC3AEJB-ZfLQFVlSCmY_3dWPzbuwlCuuATqeyAkNP59Hgdkj_PdCzg"/>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Welcome Back</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Log in to your TaskFlow account</p>
+</div>
+<div class="space-y-sm mb-lg">
+<button class="w-full flex items-center justify-center gap-sm py-sm px-md ghost-border rounded bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 1;">dataset</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface">Continue with Google</span>
+</button>
+<button class="w-full flex items-center justify-center gap-sm py-sm px-md ghost-border rounded bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 1;">window</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface">Continue with Microsoft</span>
+</button>
+</div>
+<div class="relative flex py-sm items-center mb-lg">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink-px font-label-caps text-label-caps text-on-surface-variant mx-md uppercase">or</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<form class="space-y-md">
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs" for="email">Work Email</label>
+<input class="w-full px-[12px] py-sm ghost-border rounded bg-surface-container-lowest focus:outline-none focus:border-primary focus:ring-0 font-body-sm text-body-sm text-on-surface placeholder-on-surface-variant/50 transition-colors" id="email" placeholder="name@company.com" type="email"/>
+</div>
+<div>
+<div class="flex justify-between items-center mb-xs">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="password">Password</label>
+<a class="font-body-sm text-body-sm text-primary hover:text-primary-container transition-colors" href="#">Forgot Password?</a>
+</div>
+<input class="w-full px-[12px] py-sm ghost-border rounded bg-surface-container-lowest focus:outline-none focus:border-primary focus:ring-0 font-body-sm text-body-sm text-on-surface placeholder-on-surface-variant/50 transition-colors" id="password" placeholder="••••••••" type="password"/>
+</div>
+<button class="w-full py-sm px-md bg-primary hover:bg-on-primary-container text-on-primary rounded font-body-md text-body-md font-medium transition-colors duration-200 mt-md" type="submit">
+          Log in
+        </button>
+</form>
+<div class="text-center mt-xl">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Don't have an organization? <a class="text-primary hover:text-primary-container font-medium transition-colors" href="#">Register here</a>
+</p>
+</div>
+</div>
+</div>
+<script src="navigation.js"></script>
+</body></html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TaskFlow - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2c3134",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#f38764",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#4fdbc8",
+                        "primary": "#006b5f",
+                        "on-tertiary-fixed": "#3a0b00",
+                        "surface-variant": "#dfe3e7",
+                        "on-error": "#ffffff",
+                        "secondary": "#515f74",
+                        "tertiary": "#9b4426",
+                        "surface-container-highest": "#dfe3e7",
+                        "surface-container": "#eaeef2",
+                        "inverse-on-surface": "#edf1f5",
+                        "primary-fixed": "#71f8e4",
+                        "background": "#f6fafe",
+                        "on-primary-container": "#00423b",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "on-tertiary-container": "#6c2106",
+                        "surface-bright": "#f6fafe",
+                        "on-primary-fixed-variant": "#005048",
+                        "secondary-fixed": "#d5e3fd",
+                        "surface-container-low": "#f0f4f8",
+                        "surface-container-high": "#e4e9ed",
+                        "tertiary-fixed-dim": "#ffb59e",
+                        "primary-fixed-dim": "#4fdbc8",
+                        "on-surface": "#171c1f",
+                        "outline": "#6c7a77",
+                        "on-tertiary-fixed-variant": "#7c2d11",
+                        "outline-variant": "#bbcac6",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#14b8a6",
+                        "error": "#ba1a1a",
+                        "surface": "#f6fafe",
+                        "surface-dim": "#d6dade",
+                        "surface-tint": "#006b5f",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#00201c",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#171c1f",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-secondary-container": "#57657b",
+                        "on-surface-variant": "#3c4947",
+                        "secondary-container": "#d5e3fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "drawer-width": "480px",
+                        "container-max": "1440px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "xs": "8px",
+                        "gutter": "20px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "code": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "code": ["13px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #f6fafe; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="bg-surface w-sidebar-width h-screen fixed left-0 top-0 border-r border-outline-variant flex flex-col py-lg px-md z-50">
+<div class="flex items-center gap-sm mb-xl">
+<span aria-hidden="true" class="material-symbols-outlined text-primary text-3xl icon-fill">line_curve</span>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">TaskFlow</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Management Platform</p>
+</div>
+</div>
+<nav class="flex-1 space-y-xs">
+<a class="flex items-center gap-sm px-sm py-sm rounded-DEFAULT text-primary border-r-2 border-primary bg-primary-container/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined icon-fill">dashboard</span>
+<span class="font-body-md text-body-md font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">folder_managed</span>
+<span class="font-body-md text-body-md">Projects</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md text-body-md">Members</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Activity</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-lg border-t border-outline-variant">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">AJ</div>
+<div>
+<p class="font-body-sm text-body-sm font-semibold">Alex Johnson</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">UX Designer</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-sidebar-width flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-lg">
+<div class="flex-1 flex items-center">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full pl-xl pr-sm py-xs bg-surface-container border border-outline-variant rounded-DEFAULT focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant transition-all" placeholder="Search tasks, projects..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-xs text-on-surface-variant hover:text-primary transition-all duration-200 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-xs text-on-surface-variant hover:text-primary transition-all duration-200">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-lg max-w-container-max mx-auto w-full space-y-xl">
+<!-- Header Welcome -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-display text-display text-on-surface">Welcome Back, Alex!</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Here's what's happening with your projects today.</p>
+</div>
+<button class="bg-primary text-on-primary px-md py-sm rounded-DEFAULT font-body-sm text-body-sm font-medium hover:bg-on-primary-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">add</span>
+                    New Task
+                </button>
+</div>
+<!-- Focus Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col justify-between hover:bg-surface-bright transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-primary">assignment_ind</span>
+<span class="bg-primary-container/20 text-on-primary-container font-label-caps text-label-caps px-2 py-0.5 rounded-DEFAULT">HIGH</span>
+</div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">12</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Tasks Assigned to Me</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col justify-between hover:bg-surface-bright transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-secondary">rate_review</span>
+</div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">4</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Tasks in Review</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col justify-between hover:bg-surface-bright transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-tertiary">folder_special</span>
+</div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">3</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Projects I'm On</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col justify-between hover:bg-surface-bright transition-colors cursor-pointer relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="flex justify-between items-start mb-sm ml-1">
+<span class="material-symbols-outlined text-error">event_upcoming</span>
+<span class="bg-error-container text-on-error-container font-label-caps text-label-caps px-2 py-0.5 rounded-DEFAULT">URGENT</span>
+</div>
+<div class="ml-1">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">2</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Approaching Due Date</p>
+</div>
+</div>
+</div>
+<!-- Bento Layout: Tasks & Activity -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter items-start">
+<!-- My Tasks Feed -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-lg flex flex-col h-full">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low rounded-t-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">My Tasks</h3>
+<button class="text-primary font-label-caps text-label-caps hover:underline">VIEW ALL</button>
+</div>
+<div class="flex-1 divide-y divide-outline-variant">
+<!-- Task Item 1 -->
+<div class="p-md hover:bg-surface-bright transition-colors group flex items-start gap-md">
+<div class="mt-1">
+<button class="w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center hover:border-primary group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-[14px] text-transparent hover:text-primary">check</span>
+</button>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-body-md text-body-md font-medium text-on-surface group-hover:text-primary transition-colors cursor-pointer">Finalize Dashboard Mockups</h4>
+<span class="font-label-caps text-label-caps text-on-surface-variant">TODAY</span>
+</div>
+<div class="flex items-center gap-md mt-2">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">folder</span>
+<span class="font-body-sm text-body-sm">Project Phoenix</span>
+</div>
+<div class="flex items-center gap-1 text-error">
+<span class="material-symbols-outlined text-[16px]">flag</span>
+<span class="font-body-sm text-body-sm">High</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Item 2 -->
+<div class="p-md hover:bg-surface-bright transition-colors group flex items-start gap-md">
+<div class="mt-1">
+<button class="w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center hover:border-primary transition-colors">
+</button>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-body-md text-body-md font-medium text-on-surface group-hover:text-primary transition-colors cursor-pointer">Review Component Library Updates</h4>
+<span class="font-label-caps text-label-caps text-on-surface-variant">TOMORROW</span>
+</div>
+<div class="flex items-center gap-md mt-2">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">folder</span>
+<span class="font-body-sm text-body-sm">Design System</span>
+</div>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[16px]">flag</span>
+<span class="font-body-sm text-body-sm">Medium</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Item 3 -->
+<div class="p-md hover:bg-surface-bright transition-colors group flex items-start gap-md">
+<div class="mt-1">
+<button class="w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center hover:border-primary transition-colors">
+</button>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-body-md text-body-md font-medium text-on-surface group-hover:text-primary transition-colors cursor-pointer">Prepare Usability Testing Script</h4>
+<span class="font-label-caps text-label-caps text-on-surface-variant">NOV 15</span>
+</div>
+<div class="flex items-center gap-md mt-2">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">folder</span>
+<span class="font-body-sm text-body-sm">App Redesign</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Feed -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg flex flex-col h-full">
+<div class="p-md border-b border-outline-variant bg-surface-container-low rounded-t-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Activity</h3>
+</div>
+<div class="p-md space-y-md">
+<div class="flex gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold flex-shrink-0 text-sm">SJ</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface"><span class="font-semibold">Sarah Jenkins</span> left a comment on <span class="font-medium cursor-pointer hover:text-primary">Authentication Flow</span></p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">2 HOURS AGO</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold flex-shrink-0 text-sm">MR</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface"><span class="font-semibold">Mike Ross</span> moved <span class="font-medium cursor-pointer hover:text-primary">API Integration</span> to Done</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">5 HOURS AGO</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-sm">attach_file</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface">New document attached to <span class="font-medium cursor-pointer hover:text-primary">Project Phoenix</span></p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">YESTERDAY</p>
+</div>
+</div>
+</div>
+<div class="mt-auto p-md border-t border-outline-variant text-center">
+<button class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors">VIEW ACTIVITY LOG</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script src="navigation.js"></script>
+</body></html>
